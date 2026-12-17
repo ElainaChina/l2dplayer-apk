@@ -2,7 +2,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Live2D プレーヤー v1.5</title>
+    <title>Live2D 播放器</title>
     <style>
         * {
             margin: 0;
@@ -59,19 +59,19 @@
     left: 50%;
     transform: translate(-50%, -50%);
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", Arial, sans-serif;
     font-size: 24px;
     text-align: center;
     max-width: 80vw;
     line-height: 1.4;
-    word-break: break-word; /* For Japanese wrapping */
+    word-break: break-word; /* 长句折行 */
     z-index: 10;
     pointer-events: auto; /* Allow clicks through to canvas */
 ">
-VTube StudioモデルディレクトリまたはZIPファイルをドラッグ&ドロップしてLive2Dモデルをロード。<br/><br/>
-またはタップしてZIPを選択。<br/><br/>
+把 VTube Studio 模型文件夹或 ZIP 拖进来，就能加载 Live2D 模型。<br/><br/>
+也可以直接点这里选一个 ZIP。<br/><br/>
 <span id="gestureText"></span><br/><br/>
-ロード後、モデルをタップしてアニメーションをトリガー
+加载后点模型上的部件，可以触发动作
 </div>
 
 <button id="fullscreenButton">⛶</button> <!-- Unicode full screen icon; change to text if needed -->
@@ -488,9 +488,9 @@ VTube StudioモデルディレクトリまたはZIPファイルをドラッグ&�
         function updateGestureText() {
             const gestureText = document.getElementById('gestureText');
             if (isMobile()) {
-                gestureText.innerHTML = '1本指ドラッグでパン、ピンチでスケール&回転。';
+                gestureText.innerHTML = '单指拖动平移，双指捏合缩放与旋转。';
             } else {
-                gestureText.innerHTML = '左ドラッグでパン、右ドラッグで回転、ホイールでスケール。';
+                gestureText.innerHTML = '左键拖动平移，右键拖动旋转，滚轮缩放。';
             }
         }
         updateGestureText(); // Initial
